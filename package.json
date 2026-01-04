@@ -1,0 +1,21 @@
+{
+  "name": "lead-research-tool",
+  "version": "1.0.0",
+  "description": "A tool to find sales leads by analyzing website performance.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "config": "^3.3.9",
+    "lighthouse": "^11.0.0",
+    "ollama": "^0.5.1",
+    "puppeteer": "^21.0.0"
+  }
+}

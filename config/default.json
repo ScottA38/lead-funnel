@@ -1,0 +1,13 @@
+{
+  "google": {
+    "apiKey": "GOOGLE_API_KEY"
+  },
+  "leadCriteria": {
+    "lcp": 4000,
+    "fcp": 3000
+  },
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "model": "llama3"
+  }
+}
