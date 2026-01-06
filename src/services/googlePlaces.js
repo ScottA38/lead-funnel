@@ -27,41 +27,36 @@ async function findBusinesses(query) {
     throw new Error('Google API key is not configured.');
   }
 
-  try {
-    const textSearchResponse = await placesApi.get('/textsearch/json', {
-      params: {
-        query,
-        key: apiKey,
-        fields: 'place_id,name',
-      },
-    });
+  const textSearchResponse = await placesApi.get('/textsearch/json', {
+    params: {
+      query,
+      key: apiKey,
+      fields: 'place_id,name',
+    },
+  });
 
-    const places = textSearchResponse.data.results;
-    if (!places.length) {
-      if (textSearchResponse.data.error_message) {
-        throw new Error(textSearchResponse.data.error_message);
-      }
-
-      return [];
+  const places = textSearchResponse.data.results;
+  if (!places.length) {
+    if (textSearchResponse.data.error_message) {
+      throw new Error(textSearchResponse.data.error_message);
     }
 
-    const businessesWithWebsites = [];
-    for (const place of places) {
-      if (place.place_id) {
-        const details = await getPlaceDetails(place.place_id);
-        if (details && details.website) {
-          businessesWithWebsites.push({
-            name: place.name,
-            website: details.website,
-          });
-        }
-      }
-    }
-    return businessesWithWebsites;
-  } catch (error) {
-    console.error('Error finding businesses:', error);
     return [];
   }
-}
+
+  const businessesWithWebsites = [];
+  for (const place of places) {
+    if (place.place_id) {
+      const details = await getPlaceDetails(place.place_id);
+      if (details && details.website) {
+        businessesWithWebsites.push({
+          name: place.name,
+          website: details.website,
+        });
+      }
+    }
+  }
+  return businessesWithWebsites;
+};
 
 module.exports = { findBusinesses };
