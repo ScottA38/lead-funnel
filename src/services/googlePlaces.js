@@ -1,5 +1,5 @@
-const axios = require('axios');
-const config = require('config');
+import axios from 'axios';
+import config from 'config';
 
 const apiKey = config.get('google.apiKey');
 const placesApi = axios.create({
@@ -59,4 +59,4 @@ async function findBusinesses(query) {
   return businessesWithWebsites;
 };
 
-module.exports = { findBusinesses };
+export { findBusinesses };
