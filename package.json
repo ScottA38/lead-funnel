@@ -16,9 +16,12 @@
     "config": "^3.3.9",
     "lighthouse": "^11.0.0",
     "ollama": "^0.5.1",
-    "puppeteer": "^21.0.0"
+    "puppeteer": "^21.0.0",
+    "tsc": "^2.0.4"
   },
   "devDependencies": {
+    "@tsconfig/node24": "^24.0.6",
+    "@types/node": "^26.6.11",
     "vitest": "^5.1.1"
   }
 }
