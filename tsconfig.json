@@ -1,0 +1,13 @@
+{
+  "extends": "@tsconfig/node24/tsconfig.json",
+  "compilerOptions": {
+    "preserveConstEnums": false,
+    "typeRoots": [
+      "./node_modules/@types/",
+      "./src/"
+    ]
+  },
+
+  "include": ["src/**/*"],
+  "exclude": ["**/*.spec.ts"]
+}

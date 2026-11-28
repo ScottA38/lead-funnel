@@ -1,20 +1,19 @@
-const { findBusinesses } = require('./services/googlePlaces');
+const GooglePlacesService = require('./services/googlePlaces');
 const { runLighthouseAudit } = require('./services/lighthouse');
 const { saveData, loadData } = require('./lib/storage');
 const { isLead } = require('./lib/leadIdentifier');
 const { generateEmail } = require('./services/emailGenerator');
 
-async function main() {
-  const query = process.argv[2];
+async function main(): Promise<void> {
+  const query: string = process.argv[2];
 
   if (!query) {
     console.error('Please provide a search query.');
     process.exit(1);
   }
 
-  console.log(`Searching for businesses with query: "${query}"`);
-
-  const businesses = await findBusinesses(query);
+  const googlePlaces = new GooglePlacesService();
+  const businesses = await googlePlaces.findBusinesses(query);
   const storedLeads = await loadData();
   const storedWebsites = new Set(storedLeads.map(lead => lead.website));
 
