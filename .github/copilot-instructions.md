@@ -18,12 +18,12 @@ This is a Node.js CLI that searches for businesses, audits candidate websites, q
 
 The project is intended to produce services corresponding to the following interface names (which will require agentic help to build)
 
-  - LocationService: a service which locates a list of relevant active businesses within a given locality (defined in `global` namespace of `src/types.d.ts`)
-    - Google Places
-    - Yelp
-    - etc...
-  - FilterService: a service which filters a list of given businesses according to a specific parameter datapoint
-    - Lighthouse score: a variant of the filter system which filters based upon the respective lighthouse score of the business' website
+- LocationService: a service which locates a list of relevant active businesses within a given locality (defined in `global` namespace of `src/types.d.ts`)
+  - Google Places
+  - Yelp
+  - etc...
+- FilterService: a service which filters a list of given businesses according to a specific parameter datapoint
+  - Lighthouse score: a variant of the filter system which filters based upon the respective lighthouse score of the business' website
 
 To allow for substitution on a service, there should be a way to use DI to inject a specific type via configuration in place of a specific interface. This will require agentic research and implementation.
 

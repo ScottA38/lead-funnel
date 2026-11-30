@@ -1,13 +1,18 @@
-const { Ollama } = require('ollama');
-const config = require('config');
-const fs = require('fs').promises;
-const path = require('path');
+import { Ollama } from 'ollama';
+import config from 'config';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
-const { host, model } = config.get('ollama');
+type OllamaConfig = {
+  host: string;
+  model: string;
+}
+
+const { host, model } = config.get<OllamaConfig>('ollama');
 const ollama = new Ollama({ host });
-const systemPromptPath = path.join(__dirname, '..', '..', 'prompts', 'system_prompt.txt');
+const systemPromptPath = path.join(import.meta.dirname, '..', '..', 'prompts', 'system_prompt.txt');
 
-async function generateEmail(lead) {
+async function generateEmail(lead: StoredLead) {
   try {
     const systemPrompt = await fs.readFile(systemPromptPath, 'utf8');
     const userPrompt = `
@@ -35,4 +40,4 @@ async function generateEmail(lead) {
   }
 }
 
-module.exports = { generateEmail };
+export { generateEmail };

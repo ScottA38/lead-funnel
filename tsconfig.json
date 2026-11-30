@@ -1,11 +1,14 @@
 {
   "extends": "@tsconfig/node24/tsconfig.json",
   "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
     "preserveConstEnums": false,
     "typeRoots": [
       "./node_modules/@types/",
       "./src/"
-    ]
+    ],
+    "sourceMap": true
   },
 
   "include": ["src/**/*"],

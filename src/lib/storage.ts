@@ -1,10 +1,10 @@
-const fs = require('fs').promises;
-const path = require('path');
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
-const dataDirectory = path.join(__dirname, '..', '..', 'data');
+const dataDirectory = path.join(import.meta.dirname, '..', '..', 'data');
 const dataFilePath = path.join(dataDirectory, 'leads.json');
 
-async function saveData(data) {
+async function saveData(data: StoredLead[]) {
   try {
     await fs.mkdir(dataDirectory, { recursive: true });
     await fs.writeFile(dataFilePath, JSON.stringify(data, null, 2));
@@ -13,11 +13,12 @@ async function saveData(data) {
   }
 }
 
-async function loadData() {
+async function loadData(): Promise<StoredLead[]> {
   try {
     const data = await fs.readFile(dataFilePath, 'utf8');
-    return JSON.parse(data);
-  } catch (error) {
+
+    return JSON.parse(data) as StoredLead[];
+  } catch (error: any) {
     if (error.code === 'ENOENT') {
       // File doesn't exist, return empty array
       return [];
@@ -27,4 +28,4 @@ async function loadData() {
   }
 }
 
-module.exports = { saveData, loadData };
+export { saveData, loadData };

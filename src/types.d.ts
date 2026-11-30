@@ -1,6 +1,13 @@
 declare global {
+  type StoredLead = {
+    name: string;
+    website: URL;
+    lighthouse: LighthouseResult;
+    email: string;
+  };
   interface LocationService {
-    public async findBusinesses(query: string)
+    public serviceName: string;
+    public async findBusinesses(location: string, query?: string);
   }
 }
 
