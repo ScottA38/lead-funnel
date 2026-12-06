@@ -8,6 +8,8 @@
       "name": "Attach",
       "port": 9229,
       "request": "attach",
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
       "skipFiles": ["<node_internals>/**"],
       "type": "node"
     },
@@ -21,19 +23,19 @@
     {
       "type": "node",
       "request": "launch",
-      "name": "Launch Program",
+      "name": "Launch TypeScript",
       "args": ["Witham"],
       "skipFiles": ["<node_internals>/**"],
-      "program": "${workspaceFolder}/src/index.js"
+      "program": "${workspaceFolder}/dist/index.js",
+      "preLaunchTask": "npm: build",
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"]
     },
     {
-      "type": "node",
+      "command": "npx vitest",
+      "name": "vitest",
       "request": "launch",
-      "name": "Jest single run all tests",
-      "program": "${workspaceRoot}/node_modules/jest-cli/bin/jest.js",
-      "args": ["--verbose", "-i", "--no-cache", "--experimental-vm-modules"],
-      "console": "integratedTerminal",
-      "internalConsoleOptions": "neverOpen"
-    }
+      "type": "node-terminal"
+    },
   ]
 }
