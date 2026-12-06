@@ -1,9 +1,13 @@
+import { LocationService } from './LocationService.js';
 import axios, { AxiosInstance } from 'axios';
 import config from 'config';
 
-const apiKey = config.get('google.apiKey');
+export type GooglePlacesSearchParameters = {
+  location: string;
+};
 
-export default class GooglePlacesService implements LocationService {
+const apiKey = config.get('google.apiKey');
+export default class GooglePlacesService extends LocationService<GooglePlacesSearchParameters> {
   public serviceName: string = 'Google Places';
   private configKey?: string;
   private client: AxiosInstance = axios.create({
@@ -11,6 +15,7 @@ export default class GooglePlacesService implements LocationService {
   });
   
   constructor() {
+    super();
     const apiKey = config.get<string>('google.apiKey');
     if (!apiKey) {
       throw new Error('Unable to source Google Places API key');
@@ -37,7 +42,7 @@ export default class GooglePlacesService implements LocationService {
     }
   }
 
-  async findBusinesses(location: string) {
+  async findBusinesses({ location }: GooglePlacesSearchParameters) {
     if (!apiKey) {
       throw new Error('Google API key is not configured.');
     }
