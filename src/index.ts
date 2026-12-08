@@ -5,12 +5,10 @@ import { generateEmail } from './services/emailGenerator.js';
 import { program } from 'commander';
 import puppeteer, { Browser } from "puppeteer";
 
-import GooglePlaces from './services/googlePlaces.js';
 import FreeBizDataService from './services/freeBizDataService.js';
 import YelpLocatorService from './services/yelpLocatorService.js';
 
 const serviceMapping = {
-  places: new GooglePlaces(),
   freebiz: new FreeBizDataService(),
   yelp: new YelpLocatorService()
 };
@@ -57,11 +55,8 @@ async function main(): Promise<void> {
     });
     let businesses;
     switch (locatorServiceName) {
-      case 'places':
-        businesses = await serviceMapping.places.findBusinesses({ location: query });
-        break;
       case 'freebiz':
-        businesses = await serviceMapping.freebiz.findBusinesses({ location: query });
+        businesses = await serviceMapping.freebiz.findBusinesses({ category: 'restaurant', location: query });
         break;
       case 'yelp':
         businesses = await serviceMapping.yelp.findBusinesses({ location: query });
