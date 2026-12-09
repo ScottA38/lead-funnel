@@ -67,4 +67,14 @@ describe('FreeBizData client Service', () => {
       })
     );
   });
+
+  test('service will throw an error if the supplied \'category\' parameter is not found', async () => {
+    const { default: FreeBizLocatorService } = await import('../../src/services/freeBizDataService');
+    const locatorService = new FreeBizLocatorService();
+
+    // expect(await locatorService.findBusinesses).toThrow('Error');
+
+    await expect(() => locatorService.findBusinesses({ location: 'witham', category: 'cattery' }))
+    .rejects.toThrow('Category of cattery not found!');
+  });
 });
