@@ -24,10 +24,10 @@ async function runLighthouseAudit(browser: Browser, url: string): Promise<Lighth
   const lhr = result.lhr;
   const performanceScore = lhr?.categories?.performance?.score;
   const accessibility = lhr?.categories?.accessibility?.score;
-  const bestPractises = lhr.categories['best-practices'].score; 
-  const seo = lhr.categories.seo.score;
-  const lcp = lhr.audits['largest-contentful-paint'].numericValue;
-  const fcp = lhr.audits['first-contentful-paint'].numericValue;
+  const bestPractises = lhr?.categories['best-practices']?.score; 
+  const seo = lhr?.categories?.seo?.score;
+  const lcp = lhr?.audits['largest-contentful-paint']?.numericValue;
+  const fcp = lhr?.audits['first-contentful-paint']?.numericValue;
 
   return {
     performance: typeof performanceScore == 'number' ? performanceScore * 100: NaN,
